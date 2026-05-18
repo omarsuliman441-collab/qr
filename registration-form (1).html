@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استمارة التسجيل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --bg: #0A0A0F;
+    --surface: #12121A;
+    --surface2: #1A1A26;
+    --text: #F0EBE0;
+    --text-muted: #8A8070;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 80% 90%, rgba(201,168,76,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .logo-ring {
+    width: 72px; height: 72px;
+    margin: 0 auto 1.2rem;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle, rgba(201,168,76,0.12), transparent);
+    box-shadow: 0 0 30px rgba(201,168,76,0.2), inset 0 0 20px rgba(201,168,76,0.05);
+    position: relative;
+  }
+
+  .logo-ring::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.12);
+  }
+
+  .logo-ring svg { width: 32px; height: 32px; fill: var(--gold); }
+
+  h1 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* Divider */
+  .divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+  }
+  .divider span {
+    font-size: 0.7rem;
+    color: var(--gold-dark);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.02);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
+  }
+
+  /* Form */
+  .field {
+    margin-bottom: 1.4rem;
+    animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .field:nth-child(1) { animation-delay: 0.1s; }
+  .field:nth-child(2) { animation-delay: 0.15s; }
+  .field:nth-child(3) { animation-delay: 0.2s; }
+  .field:nth-child(4) { animation-delay: 0.25s; }
+
+  label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.03em;
+  }
+
+  label span.required {
+    color: #e05;
+    margin-right: 2px;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="number"],
+  select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    outline: none;
+    direction: rtl;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input::placeholder { color: var(--text-muted); }
+
+  input:focus, select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+    background: rgba(201,168,76,0.04);
+  }
+
+  select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%238A8070' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 0.75rem center;
+    background-size: 20px;
+    padding-left: 2.5rem;
+  }
+
+  select option { background: #1A1A26; }
+
+  /* Faculty checkboxes */
+  .faculty-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .check-item:hover { border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.04); }
+  .check-item input[type="checkbox"] { display: none; }
+
+  .check-box {
+    width: 20px; height: 20px;
+    border: 2px solid var(--text-muted);
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .check-item input:checked ~ .check-label-content .check-box,
+  .check-item:has(input:checked) .check-box {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .check-item:has(input:checked) {
+    border-color: rgba(201,168,76,0.5);
+    background: rgba(201,168,76,0.06);
+  }
+
+  .check-icon {
+    width: 16px; height: 16px;
+    display: none;
+  }
+
+  .check-item:has(input:checked) .check-icon {
+    display: block;
+    fill: #0A0A0F;
+  }
+
+  .check-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  .check-item:has(input:checked) .check-dot { display: none; }
+  .check-item:not(:has(input:checked)) .check-icon { display: none; }
+  .check-item:not(:has(input:checked)) .check-dot { display: block; }
+
+  .check-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .check-item:has(input:checked) .check-label { color: var(--gold-light); }
+
+  /* Deposit */
+  .deposit-input-wrap {
+    position: relative;
+  }
+
+  .currency-badge {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    pointer-events: none;
+  }
+
+  .deposit-input-wrap input {
+    padding-left: 3.5rem;
+  }
+
+  /* Submit */
+  .submit-btn {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.9rem;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+    border: none;
+    border-radius: 12px;
+    color: #0A0A0F;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+    animation: fadeUp 0.6s 0.4s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  .submit-btn:hover { opacity: 0.9; box-shadow: 0 6px 30px rgba(201,168,76,0.45); }
+  .submit-btn:active { transform: scale(0.98); }
+
+  /* Success */
+  .success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .success-overlay.show { display: flex; }
+
+  .success-card {
+    background: var(--surface);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    max-width: 380px;
+    width: 100%;
+    animation: popIn 0.5s cubic-bezier(0.16,1,0.3,1) both;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .success-icon {
+    width: 64px; height: 64px;
+    background: rgba(201,168,76,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.2rem;
+    border: 2px solid var(--gold);
+  }
+
+  .success-icon svg { width: 28px; height: 28px; stroke: var(--gold); fill: none; stroke-width: 2.5; }
+
+  .success-card h2 {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .success-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .close-btn {
+    margin-top: 1.5rem;
+    padding: 0.65rem 2rem;
+    background: var(--gold);
+    border: none;
+    border-radius: 8px;
+    color: #0A0A0F;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  /* Error state */
+  .field-error {
+    font-size: 0.75rem;
+    color: #e05;
+    margin-top: 0.35rem;
+    display: none;
+  }
+  .has-error input, .has-error select {
+    border-color: #e05 !important;
+  }
+  .has-error .field-error { display: block; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="logo-ring">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 3L2 8.5V15.5L12 21L22 15.5V8.5L12 3Z"/>
+        <path d="M12 3V21M2 8.5L22 8.5" fill="none" stroke="#0A0A0F" stroke-width="1"/>
+      </svg>
+    </div>
+    <h1>استمارة التسجيل</h1>
+    <p class="subtitle">سجّل بياناتك بشكل صحيح</p>
+  </div>
+
+  <div class="divider"><span>بيانات المتقدم</span></div>
+
+  <div class="card">
+    <form id="regForm" novalidate>
+
+      <div class="field" id="field-name">
+        <label>الاسم الكامل <span class="required">*</span></label>
+        <input type="text" id="name" placeholder="أدخل اسمك الكامل" />
+        <div class="field-error">من فضلك أدخل الاسم</div>
+      </div>
+
+      <div class="field" id="field-phone">
+        <label>رقم الهاتف <span class="required">*</span></label>
+        <input type="tel" id="phone" placeholder="01XXXXXXXXX" dir="ltr" style="text-align:right" />
+        <div class="field-error">من فضلك أدخل رقم هاتف صحيح</div>
+      </div>
+
+      <div class="field" id="field-faculty">
+        <label>الكلية <span class="required">*</span></label>
+        <div class="faculty-group">
+          <label class="check-item">
+            <input type="checkbox" name="faculty" value="فنون" id="chk-arts">
+            <div class="check-box">
+              <svg class="check-icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <div class="check-dot"></div>
+            </div>
+            <span class="check-label">🎨 كلية الفنون</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="faculty" value="فنون عمارة" id="chk-arch">
+            <div class="check-box">
+              <svg class="check-icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <div class="check-dot"></div>
+            </div>
+            <span class="check-label">🏛️ كلية فنون العمارة</span>
+          </label>
+        </div>
+        <div class="field-error">اختار كلية واحدة على الأقل</div>
+      </div>
+
+      <div class="field" id="field-deposit">
+        <label>الـ Deposit <span class="required">*</span></label>
+        <div class="deposit-input-wrap">
+          <span class="currency-badge">EGP</span>
+          <input type="number" id="deposit" placeholder="0.00" min="0" dir="ltr" style="text-align:right" />
+        </div>
+        <div class="field-error">من فضلك أدخل مبلغ الـ Deposit</div>
+      </div>
+
+      <button type="submit" class="submit-btn">تسجيل ✦</button>
+    </form>
+  </div>
+</div>
+
+<!-- Success -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2>تم التسجيل بنجاح!</h2>
+    <p id="successMsg">شكراً، سيتم التواصل معك قريباً.</p>
+    <button class="close-btn" onclick="closeSuccess()">حسناً</button>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('regForm');
+
+  function setError(fieldId, show) {
+    const el = document.getElementById('field-' + fieldId);
+    if (show) el.classList.add('has-error');
+    else el.classList.remove('has-error');
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    let valid = true;
+
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const faculties = [...document.querySelectorAll('input[name="faculty"]:checked')].map(c => c.value);
+    const deposit = document.getElementById('deposit').value.trim();
+
+    setError('name', !name);
+    if (!name) valid = false;
+
+    const phoneValid = /^01[0-9]{9}$/.test(phone.replace(/\s/g,''));
+    setError('phone', !phoneValid);
+    if (!phoneValid) valid = false;
+
+    setError('faculty', faculties.length === 0);
+    if (faculties.length === 0) valid = false;
+
+    setError('deposit', !deposit || Number(deposit) < 0);
+    if (!deposit || Number(deposit) < 0) valid = false;
+
+    if (!valid) return;
+
+    const msg = `تم تسجيل: ${name}\nالهاتف: ${phone}\nالكلية: ${faculties.join(' + ')}\nالـ Deposit: ${Number(deposit).toLocaleString()} EGP`;
+    document.getElementById('successMsg').innerText = msg;
+    document.getElementById('successOverlay').classList.add('show');
+    form.reset();
+  });
+
+  function closeSuccess() {
+    document.getElementById('successOverlay').classList.remove('show');
+  }
+
+  // Remove error on input
+  ['name','phone','deposit'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => setError(id, false));
+  });
+  document.querySelectorAll('input[name="faculty"]').forEach(c => {
+    c.addEventListener('change', () => setError('faculty', false));
+  });
+</script>
+</body>
+</html>
